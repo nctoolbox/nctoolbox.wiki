@@ -1,8 +1,14 @@
-==Download NCTOOLBOX==
-=== _Most users:_ standard version:===
-  # [http://code.google.com/p/nctoolbox/downloads/list Download the nctoolbox zip file]
-  # Extract the downloaded zip file somewhere
-  # Install NCTOOLBOX (see below)
+Download NCTOOLBOX
+==================
+
+Most users: standard version:
+
+[http://code.google.com/p/nctoolbox/downloads/list Download the nctoolbox zip file]
+
+Extract the downloaded zip file somewhere
+
+Install NCTOOLBOX (see below)
+
 === _Risk takers:_ development version:===
   # Download a recent zipfile from [https://github.com/acrosby/nctoolbox_recent/zipball/master]
   # Extract the downloaded zip file somewhere
