@@ -3,13 +3,13 @@ Download NCTOOLBOX
 
 ####Most users: (standard version)
 
-[Download the nctoolbox zip file](http://code.google.com/p/nctoolbox)
+[Download the most recent stable release](https://github.com/nctoolbox/nctoolbox/tags)
 
 Extract the downloaded zip file somewhere and Install NCTOOLBOX (see below)
 
 ####Risk takers: (development version)
 
-[Download a recent zipfile of the dev branch](https://github.com/nctoolbox/nctoolbox/zipball/master)
+[Download a recent zipfile of the dev branch](http://nctoolbox.github.com/nctoolbox)
 
 Extract the downloaded zip file somewhere and Install NCTOOLBOX (see below), or if you want to make sure ensure you have the latest, bleeding edge code:
 
