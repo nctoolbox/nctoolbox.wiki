@@ -1,7 +1,7 @@
-= Release Notes =
+#Release Notes
 
 ----
-== nctoolbox-20110616-alpha2 ==
+###nctoolbox-20110616-alpha2
  * Addition of _ncgeodataset_ class and _ncgeovariable_ class.
  * Using ncgeodataset allows NCTOOLBOX users most of the functionality from  NetCDF-java Toolbox (njTBX). 
  * Fixed an internally reported issue where variable names with special characters were causing exceptions. Variable names in `ncdataset` are now escaped _if needed_.
@@ -14,29 +14,31 @@
  
 
 ----
-== nctoolbox-20101101 ==
+###nctoolbox-20101101
  * Fixed issue in  [http://code.google.com/p/nctoolbox/source/browse/cdm/ncdataset.m ncdataset.m] that caused [http://code.google.com/p/nctoolbox/source/browse/demos/demo5.m demo5.m] to fail while attempting to convert time to Matlab's format.
  * Fixed [http://code.google.com/p/nctoolbox/issues/detail?id=8&can=1 issue] with [http://code.google.com/p/nctoolbox/source/browse/cdm/ncdataset.m ncdataset.m] that occurred in Matlab R2008a with incorrect access permissions for the 'delete' method.
  * Updated to latest NetCDF-Java 4.2
 
 ----
-== nctoolbox-20100305 ==
+###nctoolbox-20100305
  * Added support for fetching the coordinate data from CF/COARDS compliant datasets (not the data for the variable, only the variables coordinate data! Very useful for subsetting). The new method is _cfdataset.grid_ and is simliar to _cfdataset.struct_ (but _struct_ returns both the coordinate data and the variable data). See demos [http://code.google.com/p/nctoolbox/source/browse/demos/demo9.m demo9.m] and [http://code.google.com/p/nctoolbox/source/browse/demos/demo9a.m demo9a.m].
   * Example of _grid_ vs. _struct_:
-{{{
->> ds = cfdataset('http://dods.mbari.org/cgi-bin/nph-nc/data/ssdsdata/deployments/m1/200810/OS_M1_20081008_TS.nc');
->> g = ds.grid('TEMP')
 
-g = 
+:
+
+    >> ds = cfdataset('http://dods.mbari.org/cgi-bin/nph-nc/data/ssdsdata/deployments/m1/200810/OS_M1_20081008_TS.nc');
+    >> g = ds.grid('TEMP')
+
+    g = 
 
          TIME: [9043x1 double]
         DEPTH: [11x1 double]
      LATITUDE: 36.7640
     LONGITUDE: -122.0460
 
->> s = ds.struct('TEMP')
+    >> s = ds.struct('TEMP')
 
-s = 
+    s = 
 
          TEMP: [9043x11 single]
          TIME: [9043x1 double]
@@ -44,16 +46,16 @@ s =
      LATITUDE: 36.7640
     LONGITUDE: -122.0460
 
-}}}
+
 
 ----
-== nctoolbox-20100223 ==
+###nctoolbox-20100223
  
   * Added support for configuring a network proxy. See [http://code.google.com/p/nctoolbox/source/browse/cdm/setproxy.m setproxy.m]
   * Fixed [http://code.google.com/p/nctoolbox/issues/detail?id=6 issue] with converting times with units that fall outside the gregorian calendar
 
 ----
-== nctoolbox-20100128 ==
+###nctoolbox-20100128
 
 *IMPORTANT - As of his release, nctoolbox-20100128 requires Java 6+. You can verify the version of Java the matlab is running with {{{ version('-java') }}}. The version returned should start with _Java 1.6._. If you are running Java 5 you can use nctoobox-20091112 instead*
 
@@ -64,7 +66,7 @@ s =
   * Upgrade from netcdf-java 4.0 to 4.1. This change requires Java 6 is installed and used by Matlab. This update address several access bugs we've been running into internally at MBARI.
 
 ----
-== nctoolbox-20091112 ==
+###nctoolbox-20091112
 
   * Addressed a [http://code.google.com/p/nctoolbox/issues/detail?id=1&can=1 bug] that prevented _cfdataset.variable_ from working with CF compliant datasets.
   * Changed output of _cfdataset.variable_:
@@ -73,6 +75,6 @@ s =
       * Refer to [http://code.google.com/p/nctoolbox/source/browse/demos/demo7.m demos7.m] and [http://code.google.com/p/nctoolbox/source/browse/demos/demo8.m demos8.m] for examples on the usage of _cfdataset.variable_
 
 ----
-== nctoolbox-20091022 ==
+###nctoolbox-20091022
 
   * Added ability to intelligently subset CF or COARDS compliant datasets using _cfdataset.variable_. Subsetting a single variable will also return the correctly subsetted coordinate axes. Refer to [http://code.google.com/p/nctoolbox/source/browse/demos/demo7.m demos7.m] for an example of it's usage.
