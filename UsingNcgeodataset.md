@@ -274,7 +274,8 @@ In addition to a more programmatic/standardized structure returned with `grid_in
   * Longitude coordinates that use a 0-360 degree scheme are converted to -180 to 180 values.
   * Projected x and y values are converted to geographic coordinates lat/lon.
   * Boundary fitted vertical sigma coordinate schemes are converted to the actual vertical depth/elevation values for each grid element. (This can be seen in the difference between result of the last code block and the one below.)
-   
+
+Like this:     
 
     >>salinity_coords = salt.grid_interop(1, end, :, :)
 
