@@ -22,7 +22,7 @@ is a subclass of cfdataset
 
 Grab the metadata for the dataset:
 
-  >> nc.metadata
+    >> nc.metadata
 
     ans = 
 
