@@ -1,56 +1,48 @@
-#summary Base dataset class for dealing with netcdf files in nctoolbox.
-
-= NCDATASET CLASS =
+#NCDATASET CLASS
 
 Base dataset class for dealing with netcdf files in *nctoolbox*. Assumes very little about the conventions or structure of the netcdf file.
 
 
-= Details =
+##Details =
 
-Add your content here.  Format your content with:
-  * Text in *bold* or _italic_
-  * Headings, paragraphs, and lists
-  * Automatic links to other wiki pages
 
-{{{
->> nc = ncdataset('http://testbedapps.sura.org/thredds/dodsC/estuarine_hypoxia/cbofs2-1tdo/agg.nc')
+    >> nc = ncdataset('http://testbedapps.sura.org/thredds/dodsC/estuarine_hypoxia/cbofs2-1tdo/agg.nc')
 
-nc = 
+    nc = 
 
-  ncdataset handle
+     ncdataset handle
 
-  Properties:
-     location: 'http://testbedapps.sura.org/thredds/dodsC/estuarine_hypoxia/cbofs2-1tdo/agg.nc'
-       netcdf: [1x1 ucar.nc2.dataset.NetcdfDataset]
-    variables: {84x1 cell}
+     Properties:
+       location: 'http://testbedapps.sura.org/thredds/dodsC/estuarine_hypoxia/cbofs2-1tdo/agg.nc'
+         netcdf: [1x1 ucar.nc2.dataset.NetcdfDataset]
+      variables: {84x1 cell}
 
-  Methods, Events, Superclasses
-}}}
+     Methods, Events, Superclasses
 
-{{{
->> temp = nc.data('temp', [1 1 1 1], [1 1 50 50], [1 1 1 1]);
->> size(temp)
 
-ans =
+
+    >> temp = nc.data('temp', [1 1 1 1], [1 1 50 50], [1 1 1 1]);
+    >> size(temp)
+
+    ans =
 
      1     1    50    50
-}}}
 
-{{{
->> nc.axes('temp')
 
-ans = 
+
+    >> nc.axes('temp')
+
+    ans = 
 
     'ocean_time'
     's_rho'
     []
     []
-}}}
 
-{{{
->> nc.attributes
 
-ans = 
+    >> nc.attributes
+
+    ans = 
 
     'type'                'ROMS/TOMS history file'                   
     'Conventions'         'CF-1.0'                                   
@@ -73,9 +65,9 @@ ans =
     'creator_url'                                        [1x53  char]
     'cdm_data_type'       'Grid' 
 
->> nc.attributes('temp')
+    >> nc.attributes('temp')
 
-ans = 
+    ans = 
 
     'long_name'        'potential temperature'      
     'units'            'Celsius'                    
@@ -85,17 +77,16 @@ ans =
     'wms-layer'        'cbofs2-1tdo/temp'           
     'standard_name'    'sea_water_temperature'                                         
 
->> nc.attribute('units','temp')
+    >> nc.attribute('units','temp')
 
-ans =
+    ans =
 
-Celsius
-}}}
+     Celsius
 
-{{{
->> nc.size('temp')
 
-ans =
+
+    >> nc.size('temp')
+
+    ans =
 
          400          20         291         332
-}}}
