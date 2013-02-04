@@ -1,4 +1,4 @@
-##The Big Picture =
+##The Big Picture
 
 http://yuml.me/diagram/scruffy/class/%23%20NCTOOLBOX,%20%5Bncdataset%5D%5E-%5Bcfdataset%5D,%20%5Bcfdataset%5D%5E-%5Bncgeodataset%5D,%20%5Bcfdataset%5D+1-%3E*%5Bncvariable%5D,%20%5Bncgeodataset%5D+1-%3E*%5Bncgeovariable%5D.png
 
