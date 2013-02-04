@@ -25,9 +25,13 @@ _cfdataset_ adds some methods that are aware of CF and COARDS conventions; ncgeo
   * *standard_name* - Returns a _standard_name_ for a variable, if it exists (usually this is a 'standard_name' attribute on a variable)
   * *struct* - Retrieve all or a subset of the data for the given variable. The data is returned as a structure containing a variable for the data as well as for each dimension of the data.
 
-####Q: The UML shows that cfdataset references _ncvariable_ objects. What are those for?
+####Q: 
 
-####A: You can use those directly, but honestly, I wouldn't. _cfdataset_ use ncvariables internally to group data for the _grid_ and _struct_ functions. 
+The UML shows that cfdataset references _ncvariable_ objects. What are those for?
+
+####A: 
+
+You can use those directly, but honestly, I wouldn't. _cfdataset_ use ncvariables internally to group data for the _grid_ and _struct_ functions. 
 
 
 ###Methods unique to ncgeodataset
