@@ -304,7 +304,7 @@ Plotting using `pcolor` is simple:
 
 Now let's add a title to the figure that includes the dataset's global attribute _title_ and the date of the data that we subset.
    
-    title({nc.attribute('title'); datestr(salinity_coords.time)})
+    >>title({nc.attribute('title'); datestr(salinity_coords.time)})
    
 
 ####Syntax 2
@@ -312,17 +312,17 @@ Now let's add a title to the figure that includes the dataset's global attribute
 This syntax uses start, stop and stride arrays, with one-based indexing. We use the `data` method on the ncgeodataset object with arguments of variable name, start indices for each dimension, end indices for each dimension, and an optional stride vector for each dimension.  Because we want the last salinity level, and need to specify it explicitly, we need to first determine the size of the salinity array.
    
 
-    salt_size = size(nc.salt)
+    >>salt_size = size(nc.salt)
 
-ans =
+    ans =
 
      8     20    60   160
 
-    nz = salt_size(2);
+    >>nz = salt_size(2);
 
-    salinity = nc.data('salt', [1 nz 1 1], [1 nz 60 160], [1 1 1 1]);
+    >>salinity = nc.data('salt', [1 nz 1 1], [1 nz 60 160], [1 1 1 1]);
 
-    salinity = squeeze(double(salinity));
+    >>salinity = squeeze(double(salinity));
 
    
 
@@ -330,69 +330,69 @@ In order to access the coordinate information for the salt variable call the `gr
 
 Note that accessing coordinate data this way depends on the _coordinates_ attribute in the netcdf variable to define the variable coordinates. In this case, even though time and z coordinates should be included, only lat_rho and lon_rho are defined in the _coordinates_ attributes, so only they are returned by the `grid` method.
    
-    salinity_coords = nc.grid('salt', [1 nz 1 1], [1 nz 60 160], [1 1 1 1])
+    >>salinity_coords = nc.grid('salt', [1 nz 1 1], [1 nz 60 160], [1 1 1 1])
 
-salinity_coords = 
+    salinity_coords = 
 
-    lat_rho: [60x160 double]
-    lon_rho: [60x160 double]
+     lat_rho: [60x160 double]
+     lon_rho: [60x160 double]
 
    
 
 Lets grab the date for the subset we requested so that we can add it to the figure title, since it wasn't included in the `grid` command results. We can use the `time` method on the ncgeodataset object to do the conversion from the model's _ocean_time_ to Matlab's _datenum_. The first argument should be the name of the time variable, and the second is the value of the time that you are trying to convert or an array of values. The second argument is optional, and if omitted the entire length of the time variable is converted to _datenum_.
    
 
-    time = nc.time('ocean_time', nc.data('ocean_time', 1, 1))
+    >>time = nc.time('ocean_time', nc.data('ocean_time', 1, 1))
 
-time =
+    time =
 
-  7.3162e+005
+     7.3162e+005
 
-    time = datestr(time)
+    >>time = datestr(time)
 
-time =
+    time =
 
-11-Feb-2003 12:00:00
+     11-Feb-2003 12:00:00
    
 
 Plotting using `pcolor`.
    
 
-    pcolor(salinity_coords.lon_rho, salinity_coords.lat_rho, salinity)
-    caxis([35 39])
-    shading flat
-    colorbar
+    >>pcolor(salinity_coords.lon_rho, salinity_coords.lat_rho, salinity)
+    >>caxis([35 39])
+    >>shading flat
+    >>colorbar
    
 
 Add a title to the figure that includes the dataset's global attribute _title_ and the date of the data that we subset.
    
 
-    title({nc.attribute('title'); time})
+    >>title({nc.attribute('title'); time})
    
 
 ####Syntax 3
 
 This syntax should be familiar to those who have seen njTBX or the older Chuck Denham's netcdf toolbox for Matlab. We specify the variable name inside curly braces and use then Matlab style indexing to subset.
    
-    salinity = nc{'salt'}(1, end, :, :);
-    size(salinity)
+    >>salinity = nc{'salt'}(1, end, :, :);
+    >>size(salinity)
 
-ans =
+    ans =
 
      1     1    60   160
 
-    salinity = squeeze(double(salinity));
+    >>salinity = squeeze(double(salinity));
 
    
 
 The `grid` method in this syntax is the exact same command as the `grid_interop` method in the approach from *Syntax 1*.  To access the coordinates of the data we just subset, we can issue the same command, but add a append a `.grid` at the end.
 
    
-    salinity_coords = nc{'salt'}(1, end, :, :).grid
+    >>salinity_coords = nc{'salt'}(1, end, :, :).grid
 
-salinity_coords = 
+    salinity_coords = 
 
-    time: 7.3162e+005
+     time: 7.3162e+005
      lon: [60x160 double]
      lat: [60x160 double]
        z: [4-D double]
@@ -402,27 +402,27 @@ salinity_coords =
 Plotting using `pcolor`:
    
 
-    pcolor(salinity_coords.lon, salinity_coords.lat, salinity)
-    caxis([35 39])
-    shading flat
-    colorbar
+    >>pcolor(salinity_coords.lon, salinity_coords.lat, salinity)
+    >>caxis([35 39])
+    >>shading flat
+    >>colorbar
 
    
 
 Now let's add a title to the figure that includes the dataset's global attribute _title_ and the date of the data that we subset.
    
-    title({nc.attribute('title'); datestr(salinity_coords.time)})
+    >>title({nc.attribute('title'); datestr(salinity_coords.time)})
    
 
 ####Syntax 4
 Because extracting a volume or a vertical layer at a specific time is a common function, and that may be all we need to do, there is a high-level convenience function called `nj_tslice` which can also do our job. The function `nj_tslice` is intended to replicate the functionality found in njTBX's function of the same name. If you have both toolboxes on your working path, they will conflict.
 
    
-    [s,g] = nj_tslice(url,'salt',1,-1); % -1 for last level
-    pcolor(g.lon, g.lat, double(s))
-    caxis([35 39])
-    shading flat
-    colorbar
+    >>[s,g] = nj_tslice(url,'salt',1,-1); % -1 for last level
+    >>pcolor(g.lon, g.lat, double(s))
+    >>caxis([35 39])
+    >>shading flat
+    >>colorbar
    
 
 ####Result
