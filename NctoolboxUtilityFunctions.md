@@ -1,4 +1,4 @@
-##Introduction =
+##Introduction
 
 The nctoolbox has a set of functions that can be useful as basic matlab style functions to deal with different aspects of dealing with geospatial data.
 
