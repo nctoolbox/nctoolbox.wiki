@@ -1,4 +1,3 @@
-
 ##Opening a Dataset
 
 
@@ -291,7 +290,7 @@ Aha, let's fetch the _time_ variable, with units of seconds since 1980-01-01 00:
      29-Dec-2007 12:07:42
 
 
-####Q: What if I only want to fetch and convert a subset of the time data?===
+####Q: What if I only want to fetch and convert a subset of the time data?
 ####A: 
 
 It is possible to fetch a subset, but it's a 2 step process where you:
