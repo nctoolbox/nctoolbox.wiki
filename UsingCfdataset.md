@@ -1,5 +1,3 @@
-#summary Documentation on Using cfdataset.
-
-= Introduction =
+##Introduction
 
 *Pardon our dust as we improve our documentation*
