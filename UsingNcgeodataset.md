@@ -20,7 +20,7 @@ Contents:
 A dataset can be a local file (NetCDF, HDF, Grib) or a remote OPeNDAP Data URL.  Here we open a remote OPeNDAP Data URL.
 
 
-    ds = ncgeodataset('http://testbedapps.sura.org/thredds/dodsC/estuarine_hypoxia/ch3d/agg.nc')
+    >>ds = ncgeodataset('http://testbedapps.sura.org/thredds/dodsC/estuarine_hypoxia/ch3d/agg.nc')
 
     ds = 
 
@@ -38,19 +38,19 @@ A dataset can be a local file (NetCDF, HDF, Grib) or a remote OPeNDAP Data URL. 
 To read data from the dataset you need to supply a variable name to the `data` method, either explicitly (i.e. you type it in) or by accessing the values in the `variables`  property. Here's an example:
 
    
-    ds = ncgeodataset('http://dods.mbari.org/opendap/data/ssdsdata/deployments/m0/200706/OS_MBARI-M0_20070621_R_TS.nc')
-    temp = ds.data('TEMP'); % Explicit
-    psal = ds.data(ds.variables{2}) % Accessing 'PSAL' using variables property
+    >>ds = ncgeodataset('http://dods.mbari.org/opendap/data/ssdsdata/deployments/m0/200706/OS_MBARI-M0_20070621_R_TS.nc')
+    >>temp = ds.data('TEMP'); % Explicit
+    >>psal = ds.data(ds.variables{2}) % Accessing 'PSAL' using variables property
    
 
 ##Subsetting Data
 You can subset the [UsingNcdataset dataset object using start, stop and stride] index vectors or you can create variable/geovariable objects to access the data in a more matlab-like syntax.
 
    
-    ds = ncgeodataset('http://geoport.whoi.edu/thredds/dodsC/coawst/fmrc/coawst_2_best.ncd');
-    ds.size('temp')
+    >>ds = ncgeodataset('http://geoport.whoi.edu/thredds/dodsC/coawst/fmrc/coawst_2_best.ncd');
+    >>ds.size('temp')
 
-ans =
+    ans =
 
         4672          16         336         896
    
@@ -58,11 +58,11 @@ ans =
 Calling `size` does *not* fetch the data; it reads the info from the CDL, which you've already fetched. So no matter how big the dataset is calling `size` is fast.
 
    
-    temp = ds.geovariable('temp');
-    t = temp.data(1, 1, :, :); % Can take stride and end index arugments as well.
-    size(t)
+    >>temp = ds.geovariable('temp');
+    >>t = temp.data(1, 1, :, :); % Can take stride and end index arugments as well.
+    >>size(t)
 
-ans =
+    ans =
 
      1     1   336   896
    
@@ -70,12 +70,12 @@ ans =
 Notice the size of `t` in the above example is `1 1 336   896`. Although this is explicitly what you asked for, you may need to use squeeze to get rid of them for other function to behave as expected:
 
    
-    t2 = squeeze(t);
-    size(t2)
+    >>t2 = squeeze(t);
+    >>size(t2)
 
-ans =
+    ans =
 
-   336   896
+     336   896
    
 
 
@@ -84,10 +84,10 @@ ans =
 You can get all of the attributes in a netcdf file with the `metadata` method. This returns a structure with attributes for each variable and an extra field called `global_attributes`.
 
    
-    ds = ncgeodataset('http://testbedapps.sura.org/thredds/dodsC/estuarine_hypoxia/ch3d/agg.nc');
-    ds.metadata
+    >>ds = ncgeodataset('http://testbedapps.sura.org/thredds/dodsC/estuarine_hypoxia/ch3d/agg.nc');
+    >>ds.metadata
 
-ans = 
+    ans = 
 
     global_attributes: {12x2 cell}
                 depth: {5x2 cell}
@@ -105,10 +105,10 @@ ans =
 If you are looking for the attributes of a specific variable or the dataset you can use the `attributes` method on the dataset object (in which case you need the variable name as an argument, otherwise it returns the global attributes) or on the variable/geovariable objects (where no arguments are needed, since we already know what variable we are referencing with the object).
 
    
-    temp = ds.geovariable('temperature');
-    temp.attributes
+    >>temp = ds.geovariable('temperature');
+    >>temp.attributes
 
-ans = 
+    ans = 
 
     '_Netcdf4Dimid'    [                    3]
     'long_name'        'Water temperature'    
@@ -118,9 +118,9 @@ ans =
     'wms-layer'        'ch3d/temperature'     
     'standard_name'    'sea_water_temperature'
 
-    ds.attributes('temperature')
+    >>ds.attributes('temperature')
 
-ans = 
+    ans = 
 
     '_Netcdf4Dimid'    [                    3]
     'long_name'        'Water temperature'    
@@ -134,18 +134,18 @@ ans =
 If you know the specific attribute you are looking for you can use the `attribute` method on any of the dataset or variable/geovariable objects.
 
    
-    temp = ds.geovariable('temperature');
-    temp.attribute('units')
+    >>temp = ds.geovariable('temperature');
+    >>temp.attribute('units')
 
-ans =
+    ans =
 
-degC
+     degC
 
-    ds.attribute('units', 'temperature')
+    >>ds.attribute('units', 'temperature')
 
-ans =
+    ans =
 
-degC
+     degC
 
    
 
@@ -159,29 +159,29 @@ The following sections will demonstrate using each of the syntax styles, reading
 ####Open the dataset
 
    
-    url ='http://geoport.whoi.edu/thredds/dodsC/examples/bora_feb.nc';
-    nc = ncgeodataset(url);
-    nc
+    >>url ='http://geoport.whoi.edu/thredds/dodsC/examples/bora_feb.nc';
+    >>nc = ncgeodataset(url);
+    >>nc
 
-nc = 
+    nc = 
 
-  ncgeodataset handle
+     ncgeodataset handle
 
-  Properties:
-     location: 'http://geoport.whoi.edu/thredds/dodsC/usgs/vault0/models/examples/bora_feb.nc'
-       netcdf: [1x1 ucar.nc2.dataset.NetcdfDataset]
-    variables: {80x1 cell}
+     Properties:
+       location: 'http://geoport.whoi.edu/thredds/dodsC/usgs/vault0/models/examples/bora_feb.nc'
+         netcdf: [1x1 ucar.nc2.dataset.NetcdfDataset]
+      variables: {80x1 cell}
 
-  Methods, Events, Superclasses
+     Methods, Events, Superclasses
 
    
 
 To access the properties we can use typical dot notation like with ordinary Matlab structures. Here we want to get a list of the variables in the dataset we are looking at.
    
 
-    nc.variables
+    >>nc.variables
 
-ans = 
+    ans = 
 
     'AKs'
     'AKt'
@@ -196,9 +196,9 @@ ans =
 
 The `size` method is a method of ncgeodataset that returns the length of each of the dimensions of a given variable in the dataset. This is a lot like Matlab's internal size command, but in this case we haven't even loaded any data into memory yet. 
    
-    nc.size('salt')
+    >>nc.size('salt')
 
-ans =
+    ans =
 
            8          20          60         160
 
@@ -211,19 +211,19 @@ Using objects and methods directly is the most flexible syntax and provides acce
 In this example we create a geovariable object from the salt variable in this dataset. This is done by calling geovariable with the name of the netcdf variable we are interested in as an argument.
    
 
-    salt = nc.geovariable('salt')
+    >>salt = nc.geovariable('salt')
 
-salt = 
+    salt = 
 
-  ncgeovariable handle
+     ncgeovariable handle
 
-  Properties:
-       dataset: [1x1 ncgeodataset]
-          name: 'salt'
-          axes: {4x1 cell}
-    attributes: {5x2 cell}
+     Properties:
+        dataset: [1x1 ncgeodataset]
+           name: 'salt'
+           axes: {4x1 cell}
+     attributes: {5x2 cell}
 
-  Methods, Events, Superclasses
+     Methods, Events, Superclasses
 
    
 
@@ -234,20 +234,20 @@ Note that the values that the toolbox returns are typically the same type that t
 Also, it may be necessary to remove singleton dimensions for Matlab commands like plotting using the function `squeeze`.
    
 
-    salinity = salt.data(1, end, :, :);
-    size(salinity)
+    >>salinity = salt.data(1, end, :, :);
+    >>size(salinity)
 
-ans =
+    ans =
 
      1     1    60   160
  
-    class(salinity)
+    >>class(salinity)
 
-ans =
+    ans =
 
-single
+     single
 
-    salinity= squeeze(double(salinity));
+    >>salinity= squeeze(double(salinity));
 
    
 
@@ -255,9 +255,9 @@ In order to plot the salt values for the first time step/last level in the datas
 
 The grid method for the geovariable object is designed to grab the all the coordinates associated with the geovariable for the given indices. Usage is just like the data method, except the result is a Matlab structure containing fields for each of the geovariable's dimensions and whose values have been subset appropriately for the requested indices.
    
-    salinity_coords = salt.grid(1, end, :, :)
+    >>salinity_coords = salt.grid(1, end, :, :)
 
-salinity_coords = 
+    salinity_coords = 
 
        lat_rho: [60x160 double]
        lon_rho: [60x160 double]
@@ -276,18 +276,18 @@ In addition to a more programmatic/standardized structure returned with `grid_in
   * Boundary fitted vertical sigma coordinate schemes are converted to the actual vertical depth/elevation values for each grid element. (This can be seen in the difference between result of the last code block and the one below.)
    
 
-    salinity_coords = salt.grid_interop(1, end, :, :)
+    >>salinity_coords = salt.grid_interop(1, end, :, :)
 
-salinity_coords = 
+    salinity_coords = 
 
      lat: [60x160 double]
      lon: [60x160 double]
     time: 7.3162e+005
        z: [4-D double]
 
-    size(salinity_coords.z)
+    >>size(salinity_coords.z)
 
-ans =
+    ans =
 
      1     1    60   160
    
@@ -295,10 +295,10 @@ ans =
 Plotting using `pcolor` is simple:
    
  
-    pcolor(salinity_coords.lon, salinity_coords.lat, salinity)
-    caxis([35 39])
-    shading flat
-    colorbar
+    >>pcolor(salinity_coords.lon, salinity_coords.lat, salinity)
+    >>caxis([35 39])
+    >>shading flat
+    >>colorbar
 
    
 
