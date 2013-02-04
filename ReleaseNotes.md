@@ -1,5 +1,9 @@
 #Release Notes
 
+###nctoolbox-20130131
+
+This release is the first stable release being officially hosted on github. It incorporates some bug fixes but is not too different from the previous releases from 2012: http://code.google.com/p/nctoolbox/downloads/list?can=1&q=&colspec=Filename+Summary+Uploaded+ReleaseDate+Size+DownloadCount
+
 ----
 ###nctoolbox-20110616-alpha2
  * Addition of _ncgeodataset_ class and _ncgeovariable_ class.
