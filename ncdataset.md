@@ -2,10 +2,6 @@
 
 Base dataset class for dealing with netcdf files in *nctoolbox*. Assumes very little about the conventions or structure of the netcdf file.
 
-
-##Details =
-
-
     >> nc = ncdataset('http://testbedapps.sura.org/thredds/dodsC/estuarine_hypoxia/cbofs2-1tdo/agg.nc')
 
     nc = 
