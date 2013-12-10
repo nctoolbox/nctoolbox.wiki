@@ -1,13 +1,14 @@
-##Q: Why nctoolbox?
+### Q: Why nctoolbox?
 
-####nctoolbox can access many common data model datasets
+### A: nctoolbox can access many common data model datasets...
 
-    nc = ncdataset('localfile.nc') % NetCDF file
-    nc = ncdataset('http://geoport.whoi.edu/thredds/dodsC/coawst_2_2/fmrc/coawst_2_2_best.ncd') % DODS URL
+    nc = ncdataset('localfile.nc')   % NetCDF file
+    nc = ncdataset('localfile.grb')  % GRIB file
+    nc = ncdataset('localfile.grb2') % GRIB2 file
+    nc = ncdataset('http://geoport.whoi.edu/thredds/dodsC/coawst_2_2/fmrc/coawst_2_2_best.ncd') % DAP URL
     nc = ncdataset('http://www.mbari.org/staff/brian/pub/m1_pco2.nc') % NetCDF URL
 
-
-####It's simple to use
+### ... and it is simple to use
 
     nc = ncdataset('http://www.mbari.org/staff/brian/pub/m1_pco2.nc')
     p = nc.data('pco2')
@@ -16,15 +17,15 @@
     datetick('x')
     set(gca, 'XLim', datenum(['2005-01-01'; '2008-01-01']))
 
+###Q: Why is nctoolbox READ-ONLY?
 
-
-##Q: Why is nctoolbox **READ-ONLY**?
+###A: The Matlab API is okay for writing.
 
 In short, Matlab already has built-in support for writing HDF, HDF5, and NetCDF files. For reading, although Matlab now supports OPeNDAP, it doesn't take advantage of CF Conventions if they exist, which makes it harder to access standardized datasets.   *nctoolbox* greatly simplifies data access by providing a very simple and intuitive API. Here's a brief synopsis of the differences:
 
 <table>
     <tr>
-        <td/><td>**NCTOOLBOX**</td><td>**Matlab's built-in API's**</td>
+        <td/><td>NCTOOLBOX</td><td>Matlab built-in APIs</td>
     </tr>
         <tr>
         <td>Read local files</td><td>YES</td><td>YES</td>
@@ -46,9 +47,9 @@ In short, Matlab already has built-in support for writing HDF, HDF5, and NetCDF 
     </tr>
 </table>
 
-####Code Comparison - Reading variable names from a local NetCDF file
+Code Comparison - Reading variable names from a local NetCDF file:
 
-**Matlab's built in NetCDF API**
+**Matlab built-in NetCDF API**
 
     ncid = netcdf.open('m1_pco2.nc', 'NC_NOWRITE');
     [numdims, numvars, numglobalatts, unlimdimID] = netcdf.inq(ncid);
@@ -56,7 +57,6 @@ In short, Matlab already has built-in support for writing HDF, HDF5, and NetCDF 
     for i = 0:(numvars - 1)
         [varnames{i + 1, 1}, xtype, dimids, numatts] = netcdf.inqVar(ncid,i);
     end
-
 
 **nctoolbox**
 
