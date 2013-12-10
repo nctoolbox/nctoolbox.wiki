@@ -1,4 +1,3 @@
-
 ##Q: Why nctoolbox?
 
 ####nctoolbox can access many common data model datasets
@@ -19,13 +18,13 @@
 
 
 
-##Q: Why is nctoolbox *READ-ONLY*?
+##Q: Why is nctoolbox **READ-ONLY**?
 
-In short, Matlab already has built-in support for writing HDF, HDF5, and NetCDF files. Unfortunately, Matlab has no built-in support for OpenDAP and very complicated API's for reading common data model formats. For many researchers/scientists/students, this makes getting data into Matlab ~~a big pain in the rear~~ a serious challenge.   *nctoolbox* greatly simplifies data access by providing a very simple and intuitive API. Here's a brief synopsis of the differences:
+In short, Matlab already has built-in support for writing HDF, HDF5, and NetCDF files. For reading, although Matlab now supports OPeNDAP, it doesn't take advantage of CF Conventions if they exist, which makes it harder to access standardized datasets.   *nctoolbox* greatly simplifies data access by providing a very simple and intuitive API. Here's a brief synopsis of the differences:
 
 <table>
     <tr>
-        <td/><td>*NCTOOLBOX*</td><td>*Matlab's built-in API's*</td>
+        <td/><td>**NCTOOLBOX**</td><td>**Matlab's built-in API's**</td>
     </tr>
         <tr>
         <td>Read local files</td><td>YES</td><td>YES</td>
@@ -34,22 +33,22 @@ In short, Matlab already has built-in support for writing HDF, HDF5, and NetCDF 
         <td>Read files on a web server</td><td>YES</td><td>NO</td>
     </tr>
 <tr>
-        <td>Read OpenDAP URLs</td><td>YES</td><td>NO</td>
+        <td>Read OpenDAP URLs</td><td>YES</td><td>YES</td>
     </tr>
 <tr>
         <td>Use the same API to read different types of data formats?</td><td>YES</td><td>NO</td>
     </tr>
 <tr>
-        <td>Easy to understand</td><td>YES</td><td>http://www.mathworks.com/help/techdoc/ref/netcdf.getatt.html (ha ha ha ha)</td>
+        <td>Easy to understand</td><td>YES</td><td>http://www.mathworks.com/help/techdoc/ref/netcdf.getatt.html </td>
     </tr>
 <tr>
-        <td>Write HDF, HDF5, and NetCDF files</td><td>NOPE</td><td>YES</td>
+        <td>Write HDF, HDF5, and NetCDF files</td><td>NO</td><td>YES</td>
     </tr>
 </table>
 
 ####Code Comparison - Reading variable names from a local NetCDF file
 
-*Matlab's built in NetCDF API*
+**Matlab's built in NetCDF API**
 
     ncid = netcdf.open('m1_pco2.nc', 'NC_NOWRITE');
     [numdims, numvars, numglobalatts, unlimdimID] = netcdf.inq(ncid);
@@ -59,7 +58,7 @@ In short, Matlab already has built-in support for writing HDF, HDF5, and NetCDF 
     end
 
 
-*nctoolbox*
+**nctoolbox**
 
     ds = ncdataset('m1_pco2.nc');
     varnames = ds.variables;
