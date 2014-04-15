@@ -15,5 +15,5 @@ There are several dataset classes that can be used to read data. Each provides d
      * [undeveloped Tutorial](UsingCfdataset)
      * [Overview of methods and functions](cfdataset)
    * [http://code.google.com/p/nctoolbox/source/browse/cdm/ncgeodataset.m NCGEODATASET] - Provides a wide variety of higher level functions that make use of the Unidata Common Data Model for interoperability
-     * [UsingNcgeodataset Tutorial]
-     * [ncgeodataset Overview of methods and functions] 
+     * [Tutorial](UsingNcgeodataset)
+     * [Overview of methods and functions](ncgeodataset)
