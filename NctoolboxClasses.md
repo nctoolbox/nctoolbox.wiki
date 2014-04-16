@@ -1,6 +1,5 @@
 ##The Big Picture
-
-http://yuml.me/diagram/scruffy/class/%23%20NCTOOLBOX,%20%5Bncdataset%5D%5E-%5Bcfdataset%5D,%20%5Bcfdataset%5D%5E-%5Bncgeodataset%5D,%20%5Bcfdataset%5D+1-%3E*%5Bncvariable%5D,%20%5Bncgeodataset%5D+1-%3E*%5Bncgeovariable%5D.png
+![UML Diagram of nctoolbox classes](http://yuml.me/diagram/scruffy/class/%23%20NCTOOLBOX,%20%5Bncdataset%5D%5E-%5Bcfdataset%5D,%20%5Bcfdataset%5D%5E-%5Bncgeodataset%5D,%20%5Bcfdataset%5D+1-%3E*%5Bncvariable%5D,%20%5Bncgeodataset%5D+1-%3E*%5Bncgeovariable%5D.png)
 
 For those who don't read UML, this means that cfdataset is a _subclass_ of ncdataset. (I'll get to what a subclass is in a minute). In turn, ncgeodataset is a _subclass_ of cfdataset.
 
