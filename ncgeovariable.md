@@ -1,6 +1,6 @@
 #ncgeovariable
 
-is a subclass of [ncvariable](ncvariable) with more sophisticated capabilities.  [_ncgeodataset_](ncgeodataset) references _ncgeovariable_.
+is a subclass of [ncvariable](ncvariable) with more sophisticated capabilities. See [NctoolboxUtilityFunctions](NctoolboxUtilityFunctions) for some tools which make use of these enhanced capabilities.  The [_ncgeodataset_](ncgeodataset) class references _ncgeovariable_.
 
 
     >> nc = ncgeodataset('http://testbedapps.sura.org/thredds/dodsC/estuarine_hypoxia/chesroms/agg.nc');
