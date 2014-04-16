@@ -1,7 +1,6 @@
-
 ##CFDATASET CLASS
 
-`cfdataset` inherits methods from `ncdataset`. All these methods are inherited by the high level class `ncgeodataset`.
+[`cfdataset`](cfdataset) inherits methods from [`ncdataset`](ncdataset). All these methods are inherited by the high level class [`ncgeodataset`](ncgeodataset).
 
 
 ####Details
@@ -32,7 +31,7 @@ Get the coordinate information (in `cfdataset` sometimes some axes are left out.
     lon_rho: [50x50 double]
 
 
-Get the variable object for the `temp` variable in the dataset:
+Get the variable object for the `temp` variable in the dataset (Note that it is a [ncvariable](ncvariable) and not a [ncgeovariable](ncgeovariable):
 
     >> var = nc.variable('temp')
 
