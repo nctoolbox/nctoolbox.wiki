@@ -4,17 +4,16 @@ NCGEODATASET
 The addition of the `ncgeodataset` object to NCTOOLBOX provides methods for data access and exploration based on the Netcdf-Java common data model for describing geographic data.  For additional information beyond this tutorial, see the [ncgeodataset] reference page.
 
 Contents:
-  * [UsingNcgeodataset#Opening_a_Dataset Opening a Dataset]
-  * [UsingNcgeodataset#Reading_Data Reading Data]
-  * [UsingNcgeodataset#Subsetting_Data Subsetting Data]
-  * [UsingNcgeodataset#Reading_Global_and_Variable_Attributes Reading Global and Variable Attributes]
-  * [UsingNcgeodataset#Example:_Reading_surface_salinity_data_using_different_syntax_styles An Example]: Here we show four different ways to read and plot surface salinity at a specific time step
-    * [UsingNcgeodataset#Open_the_dataset Open the dataset]
-    * [UsingNcgeodataset#Syntax_1 Syntax 1: Matlab matrix style indexing]
-    * [UsingNcgeodataset#Syntax_2 Syntax 2: Start, stop, stride indexing]
-    * [UsingNcgeodataset#Syntax_3 Syntax 3: Legacy curly brace style  w/Matlab indexing]
-    * [UsingNcgeodataset#Syntax_4 Syntax 4: nj_tslice convenience function]
-
+  * [Opening a Dataset](UsingNcgeodataset#opening-a-dataset)
+  * [Reading Data](UsingNcgeodataset#reading-data)
+  * [Subsetting Data](UsingNcgeodataset#subsetting-data)
+  * [Reading Global and Variable Attributes](UsingNcgeodataset#reading-global-and-variable-attributes)
+  * [An Example](UsingNcgeodataset#example-reading-surface-salinity-data-using-different-syntax-styles-): Here we show four different ways to read and plot surface salinity at a specific time step
+    * [Open the dataset](UsingNcgeodataset#opening-a-dataset)
+    * [Syntax 1: Matlab matrix style indexing](UsingNcgeodataset#syntax-1)
+    * [Syntax 2: Start, stop, stride indexing](UsingNcgeodataset#syntax-2)
+    * [Syntax 3: Legacy curly brace style  w/Matlab indexing](UsingNcgeodataset#syntax-3)
+    * [ Syntax 4: nj_tslice convenience function](UsingNcgeodataset#syntax-4)
 
 ##Opening a Dataset
 A dataset can be a local file (NetCDF, HDF, Grib) or a remote OPeNDAP Data URL.  Here we open a remote OPeNDAP Data URL.
