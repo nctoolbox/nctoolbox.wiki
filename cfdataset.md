@@ -31,7 +31,7 @@ Get the coordinate information (in `cfdataset` sometimes some axes are left out.
     lon_rho: [50x50 double]
 
 
-Get the variable object for the `temp` variable in the dataset (Note that it is a [ncvariable](ncvariable) and not a [ncgeovariable](ncgeovariable):
+Get the variable object for the `temp` variable in the dataset (Note that it returns a [ncvariable](ncvariable) and not a [ncgeovariable](ncgeovariable)):
 
     >> var = nc.variable('temp')
 
