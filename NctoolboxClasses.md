@@ -1,7 +1,7 @@
 ##The Big Picture
 ![UML Diagram of nctoolbox classes](http://yuml.me/diagram/scruffy/class/%23%20NCTOOLBOX,%20%5Bncdataset%5D%5E-%5Bcfdataset%5D,%20%5Bcfdataset%5D%5E-%5Bncgeodataset%5D,%20%5Bcfdataset%5D+1-%3E*%5Bncvariable%5D,%20%5Bncgeodataset%5D+1-%3E*%5Bncgeovariable%5D.png)
 
-For those who don't read UML, this means that cfdataset is a _subclass_ of ncdataset. (I'll get to what a subclass is in a minute). In turn, ncgeodataset is a _subclass_ of cfdataset.
+For those who don't read UML, this means that [cfdataset](cfdataset) is a _subclass_ of [ncdataset](ncdataset). (I'll get to what a subclass is in a minute). In turn, [ncgeodataset](ncgeodataset) is a _subclass_ of [cfdataset](cfdataset).  Also, [cfdataset](cfdataset) references [_ncvariable_](ncvariable), while [ncgeodataset](ncgeodataset) references [ncgeovariable](ncgeovariable).
 
 So, you may be wondering what that means. In a nutshell, a subclass can do everything the parent class does but it also may do more things and/or do things slightly differently than the parent. (Got that?). 
 
@@ -26,7 +26,7 @@ All 3 classes ([ncdataset](ncdataset), [cfdataset](cfdataset) and [ncgeodataset]
 
 ####Q: 
 
-The UML shows that cfdataset references _ncvariable_ objects. What are those for?
+The UML shows that [cfdataset](cfdataset) references [_ncvariable_](ncvariable) objects. What are those for?
 
 ####A: 
 
