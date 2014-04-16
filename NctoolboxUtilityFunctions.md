@@ -2,7 +2,7 @@
 
 The nctoolbox has a set of functions that can be useful as basic matlab style functions to deal with different aspects of dealing with geospatial data.
 
-These functions include (in no particular order):
+These [functions](https://github.com/nctoolbox/nctoolbox/tree/master/cdm/utilities) include (in no particular order):
   * `interptime`
     * Function to interpolate an up to order 4 data matrix (including time) to a specific time or resample to an array of times.
 
