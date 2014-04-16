@@ -5,9 +5,9 @@ For those who don't read UML, this means that cfdataset is a _subclass_ of ncdat
 
 So, you may be wondering what that means. In a nutshell, a subclass can do everything the parent class does but it also may do more things and/or do things slightly differently than the parent. (Got that?). 
 
-###Methods that  ncdataset, cfdataset and ncgeodataset have in common
+###Methods that  [ncdataset](ncdataset), [cfdataset](cfdataset) and [ncgeodataset](ncgeodataset) have in common
 
-All 3 classes (ncdataset, cfdataset and ncgeodataset) have the following methods that act _exactly_ the same: 
+All 3 classes ([ncdataset](ncdataset), [cfdataset](cfdataset) and [ncgeodataset](ncgeodataset)) have the following methods that act _exactly_ the same: 
   * *attribute* - Returns the value a global attribute specified by its key or the variable attribute specified by key and variable.
   * *attributes* - Returns the value a global attribute specified by its key or the variable attribute specified by key and variable.
   * *axes* - Returns a cell array containing the variable names of coordinate axes for the given variable.
@@ -17,9 +17,9 @@ All 3 classes (ncdataset, cfdataset and ncgeodataset) have the following methods
   * *time* - Attempts to convert data to Matlab's native time format
 
 
-###Methods that cfdataset and ncgeodataset have in common. (But ncdataset doesn't do) ===
+###Methods that [ncgeodataset](ncgeodataset), [cfdataset](cfdataset) have in common. (But ncdataset doesn't do) ===
 
-_cfdataset_ adds some methods that are aware of CF and COARDS conventions; ncgeodataset inherits these so it has the same methods too. These methods make it a little more convient to use datasets that follow these conventions. The new methods are:
+[_cfdataset_](cfdataset) adds some methods that are aware of CF and COARDS conventions; ncgeodataset inherits these so it has the same methods too. These methods make it a little more convient to use datasets that follow these conventions. The new methods are:
   * *grid* - Retrieve all or a subset of the coordinate data for the variable. The data is returned as a structure containing a variable for each dimension of the data. The data for the variable is NOT returned ONLY the coordinate data for the variable is returned!!!
   * *standard_name* - Returns a _standard_name_ for a variable, if it exists (usually this is a 'standard_name' attribute on a variable)
   * *struct* - Retrieve all or a subset of the data for the given variable. The data is returned as a structure containing a variable for the data as well as for each dimension of the data.
@@ -33,9 +33,9 @@ The UML shows that cfdataset references _ncvariable_ objects. What are those for
 You can use those directly, but honestly, I wouldn't. _cfdataset_ use ncvariables internally to group data for the _grid_ and _struct_ functions. 
 
 
-###Methods unique to ncgeodataset
+###Methods unique to [ncgeodataset](ncgeodataset)
 
-_ncgeodataset_ adds features that make it easier to work with datasets based around a geographic coordinate system. *It also supports Matlab-style matrix indexing, which ncdataset and cfdataset do not have.* The additional methods it supports are:
+[_ncgeodataset_](ncgeodataset) adds features that make it easier to work with datasets based around a geographic coordinate system. *It also supports Matlab-style matrix indexing, which ncdataset and cfdataset do not have.* The additional methods it supports are:
   * *metadata* - Function to grab all of the attributes (global and variables) all at once.
   * *timextent* - Function to calculate the start and stop times of for a variable.
 
