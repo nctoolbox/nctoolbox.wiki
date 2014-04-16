@@ -1,6 +1,6 @@
 ##Quick Start
  * Run and examine the demos in the nctoolbox/demos directory or take a look here: http://nctoolbox.github.com/nctoolbox/demos.html
- * [UsingNcgeodataset Tutorial on reading data in NCTOOLBOX using the NCGEODATASET class.]  This is the way most people will want to read data, for the reasons described below.
+ * Use the [Tutorial on reading data in NCTOOLBOX using the NCGEODATASET class] (UsingNcgeodataset).  This is the way most people will want to read data, for the reasons described below.
 
 
 ##The Rest of the Story
@@ -12,7 +12,7 @@ There are several dataset classes that can be used to read data. Each provides d
      * [Tutorial](UsingNcdataset)
      * [Overview of methods and functions](ncdataset)
    * [CFDATASET](http://code.google.com/p/nctoolbox/source/browse/cdm/cfdataset.m) - Provides additional capabilities for fetching data from CF and COARDS compliant datasets
-     * [undeveloped Tutorial](UsingCfdataset)
+     * [Undeveloped Tutorial](UsingCfdataset)
      * [Overview of methods and functions](cfdataset)
    * [NCGEODATASET](http://code.google.com/p/nctoolbox/source/browse/cdm/ncgeodataset.m) - Provides a wide variety of higher level functions that make use of the Unidata Common Data Model for interoperability
      * [Tutorial](UsingNcgeodataset)
