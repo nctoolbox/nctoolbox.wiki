@@ -1,7 +1,7 @@
 NCGEODATASET
 ============
 
-The addition of the `ncgeodataset` object to NCTOOLBOX provides methods for data access and exploration based on the Netcdf-Java common data model for describing geographic data.  For additional information beyond this tutorial, see the [ncgeodataset] reference page.
+The addition of the `ncgeodataset` object to [NCTOOLBOX classes](NctoolboxClasses) provides methods for data access and exploration based on the Netcdf-Java common data model for describing geographic data.  For additional information beyond this tutorial, see the [ncgeodataset](ncgeodataset) reference page.
 
 Contents:
   * [Opening a Dataset](UsingNcgeodataset#opening-a-dataset)
