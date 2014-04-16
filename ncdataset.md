@@ -1,6 +1,6 @@
 #NCDATASET CLASS
 
-Base dataset class for dealing with netcdf files in *nctoolbox*. Assumes very little about the conventions or structure of the netcdf file.
+Base dataset class for dealing with netcdf files in *nctoolbox*. Assumes very little about the conventions or structure of the netcdf file.  [cfdataset](cfdataset) is a subclass of this class, and adds several methods which take advantage of the [CF conventions](http://cf-convention.github.io/) metadata.  
 
     >> nc = ncdataset('http://testbedapps.sura.org/thredds/dodsC/estuarine_hypoxia/cbofs2-1tdo/agg.nc')
 
