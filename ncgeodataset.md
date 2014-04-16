@@ -2,11 +2,12 @@
 
 The ncgeodataset class is a high level class for dealing with local or remote CF compliant geographic netcdf datasets. The constructor is called with the filesystem path or OPeNDAP link as its argument. This class is the most sophisticated class dealing with data and aims to be the most interoperable by exposing methods to aid data access and comparison in a consistent way.
 
-Ncgeodataset exposes the `variable`, `attributes`, `variables`, `data`, `grid` etc. methods that the cfdataset class implements, but also adds its own methods like `metadata` and `geovariable`.  These methods provide a higher level and more interoperable version of the variable class. 
+Ncgeodataset exposes the `variable`, `attributes`, `variables`, `data`, `grid` etc. methods that the [cfdataset](cfdataset)
+ class implements, but also adds its own methods like `metadata` and `geovariable`.  The geovariable method returns a [ncgeovariable](ncgeovariable), provide a higher level and more interoperable version of the [ncvariable](ncvariable) class. 
 
 ##ncgeodataset
 
-is a subclass of cfdataset
+is a subclass of [cfdataset](cfdataset)
 
     >> nc = ncgeodataset('http://testbedapps.sura.org/thredds/dodsC/estuarine_hypoxia/chesroms/agg.nc')
 
