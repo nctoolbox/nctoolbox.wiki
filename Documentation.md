@@ -11,9 +11,9 @@ There are several dataset classes that can be used to read data. Each provides d
    * [NCDATASET](https://github.com/nctoolbox/nctoolbox/blob/master/cdm/ncdataset.m) - Provides basic access to data via start/stop indices. 
      * [Tutorial](UsingNcdataset)
      * [Overview of methods and functions](ncdataset)
-   * [CFDATASET](http://code.google.com/p/nctoolbox/source/browse/cdm/cfdataset.m) - Provides additional capabilities for fetching data from CF and COARDS compliant datasets
+   * [CFDATASET](https://github.com/nctoolbox/nctoolbox/blob/master/cdm/cfdataset.m) - Provides additional capabilities for fetching data from CF and COARDS compliant datasets
      * [Undeveloped Tutorial](UsingCfdataset)
      * [Overview of methods and functions](cfdataset)
-   * [NCGEODATASET](http://code.google.com/p/nctoolbox/source/browse/cdm/ncgeodataset.m) - Provides a wide variety of higher level functions that make use of the Unidata Common Data Model for interoperability
+   * [NCGEODATASET](https://github.com/nctoolbox/nctoolbox/blob/master/cdm/ncgeodataset.m) - Provides a wide variety of higher level functions that make use of the Unidata Common Data Model for interoperability
      * [Tutorial](UsingNcgeodataset)
      * [Overview of methods and functions](ncgeodataset)
