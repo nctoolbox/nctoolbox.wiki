@@ -11,7 +11,8 @@ All 3 classes ([ncdataset](ncdataset), [cfdataset](cfdataset) and [ncgeodataset]
   * *attribute* - Returns the value a global attribute specified by its key or the variable attribute specified by key and variable.
   * *attributes* - Returns the value a global attribute specified by its key or the variable attribute specified by key and variable.
   * *axes* - Returns a cell array containing the variable names of coordinate axes for the given variable.
-  * *data* - Fetch the data for a given variable. This methods also allows you to fetch subsets of the data by specifying a the index of the first and last points as well as a stride (or spacing)
+  * *data* - Fetch the data for a given variable. This method also allows you to fetch subsets of the data by specifying the index of the first and last points as well as a stride (or spacing)
+  * *mdata* - (develop branch only) Fetch the data for a given variable. This method also allows you to fetch subsets of the data by specifying hyperslabs using matlab-like syntax.  
   * *save* - Save the data to a local netcdf file
   * *size* - Returns the size of the variable in the persistent store without fetching the data. Helps to know what you're getting yourself into. ;-)
   * *time* - Attempts to convert data to Matlab's native time format
