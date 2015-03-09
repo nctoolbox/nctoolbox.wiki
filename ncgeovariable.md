@@ -54,7 +54,7 @@ You can see the size of the variable:
     ans = 
           8          20          60         160
 
->> The following returns data values from the geovariable object, using matlab index notation:
+The following returns data values from the geovariable object, using matlab index notation:
 
     >> salt = gvar.data(1:end, :, 1:50, 1:50);
  
