@@ -58,8 +58,11 @@ Grab variable attribute value from specific key:
 
      salinity
 
+The following returns data values from the geovariable object, using matlab index notation:
+
+    >> grid = gvar.data(1:end, :, 1:50, 1:50)
  
-The following returns the coordinate grid, but with standardized field names where appropriate (also `grid_interop` does the vertical coordinate conversions and time to matlab datenum convention conversion:
+The following returns the coordinate grid with standardized field names where appropriate (also `grid_interop` does the vertical coordinate conversions and time-to-matlab datenum convention conversion:
 
     >> grid = gvar.grid_interop(1:end, :, 1:50, 1:50)
     
@@ -70,9 +73,11 @@ The following returns the coordinate grid, but with standardized field names whe
     time: [5479x1 double]
        z: [20x50x50 double]
 
-    >> oldgrid = gvar.grid(1:end, :, 1:50, 1:50)
+You will likely want to use the `grid_interop` method, but if for some reason you want to see the original variable names, or look at unconverted time values, you can also use the `grid` method:
 
-    oldgrid = 
+    >> rawgrid = gvar.grid(1:end, :, 1:50, 1:50)
+
+    rawgrid = 
 
        lat_rho: [50x50 double]
        lon_rho: [50x50 double]
