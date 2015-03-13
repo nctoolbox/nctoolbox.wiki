@@ -1,7 +1,7 @@
 For development we have the following branches:
 
 - `master`: Release branch (_hopefully_) containing our releases.
-- `integration`: Mostly stable branch for testing changes before they are merged into `master`. This branch gets merged into master on releases.
+- `integration`: Mostly stable branch for testing changes before they are merged into _master_. This branch gets merged into master on releases.
 - `develop`: Where new, breaking change development is taking place.
 
 If you are a developer, and are contributing, we use a git hook to include release info in nctoolbox. To use the hook (on Mac or Linux) do the following:
